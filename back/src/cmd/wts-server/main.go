@@ -7,6 +7,7 @@ import (
 	"zsxyww.com/wts/daemon"
 	"zsxyww.com/wts/db"
 	"zsxyww.com/wts/logger"
+	qqbot "zsxyww.com/wts/observe/QQBot"
 	"zsxyww.com/wts/server"
 	"zsxyww.com/wts/wechat"
 )
@@ -24,6 +25,11 @@ func main() {
 
 	//设置微信SDK
 	wx := wechat.Setup(cfg)
+
+	// 设置QQ机器人SDK
+	if cfg.QQBot.Enabled {
+		qqbot.Setup(cfg)
+	}
 
 	//然后，启动服务器
 	app := server.Setup(cfg, dbx, wx)
