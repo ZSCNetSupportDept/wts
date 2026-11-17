@@ -57,6 +57,11 @@ type Trace struct {
 	Remark         string     `json:"remark"`
 }
 
+type KV struct {
+	Key   string `json:"key"`
+	Value string `json:"value"`
+}
+
 // Used by: /api/v3/register
 type RegisterResponse struct {
 	commonMember
@@ -141,6 +146,12 @@ type ChangeAppointmentResponse struct {
 	commonMember
 	Tid            int32     `json:"tid"`
 	NewAppointment time.Time `json:"new_appointment"`
+}
+
+// Used by: /api/v3/admin/kvstore
+type KVResponse struct {
+	commonMember
+	KV KV `json:"kv,omitzero"`
 }
 
 // Used by various APIs......

@@ -16,6 +16,7 @@ func routeRegister(app *echo.Echo, cfg *config.Config) { // Routes
 	v3 := api.Group("/v3") // The system is the version 3 of our Wechat Ticket System
 	v3p := api.Group("/v3p")
 	v3rest := v3.Group("/rest")
+	admin := v3.Group("/admin")
 
 	if !cfg.Debug.SkipJWTAuth {
 		v3.Use(JWTAuthMiddleware(cfg.JWTKey))
@@ -61,6 +62,14 @@ func routeRegister(app *echo.Echo, cfg *config.Config) { // Routes
 		v3p.GET("/wx/authsuccess", handler.WXAuthSuccess)
 		v3p.GET("/wx/get_subscribe_config", handler.GetSubscribeConfig)
 		v3p.GET("/wx/get_jsapi_config", handler.GetJsApiConfig)
+	}
+
+	{
+		// admin manage API
+		admin.GET("/kvstore", handler.KVStore)
+		admin.PUT("/kvstore", handler.KVStore)
+		admin.DELETE("/kvstore", handler.KVStore)
+		admin.POST("/kvstore", handler.KVStore)
 	}
 
 }

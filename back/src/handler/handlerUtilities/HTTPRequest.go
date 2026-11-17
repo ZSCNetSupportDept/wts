@@ -78,3 +78,9 @@ type ChangeAppointmentRequest struct {
 	Tid            int32     `json:"tid" validate:"required"`
 	NewAppointment time.Time `json:"new_appointment" validate:"required"`
 }
+
+// Used By: /api/v3/admin/kvstore
+type KVStoreRequest struct {
+	Key   string `json:"key"`
+	Value string `json:"value"`
+}
